@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Dúvidas & Dicas | Brasileiros em Ushuaia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: {
+              DEFAULT: '#0B5B9C',
+              dark: '#073D6B',
+              light: '#EBF4FC',
+            },
+            brandGold: {
+              DEFAULT: '#E0961A',
+              hover: '#C88210',
+              light: '#FEF7EC',
+            },
+            iceBg: '#F4F7FA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F7FA;
+      color: #1E293B;
+    }
+    /* Custom scrollbar for modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Prototype Banner (Subtle top bar for presentation context) -->
+  <div class="bg-brandBlue-dark text-white text-xs py-1.5 px-4 text-center font-medium tracking-wide">
+    ✨ Protótipo de Portal de Conteúdo & Central de Ajuda — <span class="text-brandGold font-semibold">Brasileiros em Ushuaia</span>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Brand Logo (Custom SVG inspired by the agency's emblem) -->
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-2xl bg-white border-2 border-slate-100 shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 120 120" class="w-11 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Globe Grid Lines -->
+              <circle cx="60" cy="56" r="46" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <path d="M22 44C42 36 78 36 98 44" stroke="#94A3B8" stroke-width="1"/>
+              <path d="M16 58C42 50 78 50 104 58" stroke="#94A3B8" stroke-width="1"/>
+              <path d="M60 10V86" stroke="#94A3B8" stroke-width="1"/>
+              <path d="M38 14C32 36 32 62 38 82" stroke="#94A3B8" stroke-width="1"/>
+              <path d="M82 14C88 36 88 62 82 82" stroke="#94A3B8" stroke-width="1"/>
+              <!-- Tierra del Fuego / South America Tip Silhouette in Blue -->
+              <path d="M44 12C56 10 74 14 82 22C74 23 64 25 56 32C51 37 49 44 45 45C42 45 41 38 42 29C42 21 41 15 44 12Z" fill="#0B5B9C"/>
+              <!-- Golden Mountains & Slope -->
+              <path d="M18 74L36 50L50 66L62 56L84 76L26 88L18 74Z" fill="#E0961A"/>
+              <path d="M28 88L96 56L100 68L34 94L28 88Z" fill="#F2A922"/>
+              <!-- Pine Trees on Right -->
+              <path d="M95 40L89 58H101L95 40Z" fill="#E0961A"/>
+              <path d="M95 50L87 70H103L95 50Z" fill="#D48812"/>
+              <!-- Stylized 4x4 Expedition Vehicle -->
+              <g transform="rotate(-19 56 56)">
+                <rect x="40" y="48" width="28" height="12" rx="3" fill="#0B5B9C"/>
+                <path d="M45 48L49 41H61L65 48H45Z" fill="#073D6B"/>
+                <circle cx="46" cy="61" r="4" fill="#073D6B" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="62" cy="61" r="4" fill="#073D6B" stroke="#FFFFFF" stroke-width="1.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-1">
+              <span class="font-display font-extrabold text-brandBlue text-lg sm:text-xl tracking-tight leading-none">BRASILEIROS</span>
+              <span class="font-display italic font-bold text-brandBlue text-xs sm:text-sm">em</span>
+            </div>
+            <span class="font-display font-extrabold text-brandBlue text-xl sm:text-2xl tracking-tight leading-none">USHUAIA</span>
+            <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.18em] text-brandGold uppercase mt-0.5">Patagônia Argentina</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#" onclick="resetFilters(event)" class="text-sm font-medium text-slate-600 hover:text-brandBlue transition-colors">Início</a>
+          <a href="#artigos" class="text-sm font-bold text-brandBlue border-b-2 border-brandGold py-1">Dúvidas Diversas</a>
+          <a href="#artigos" onclick="filterByCategory('Clima & Roupas')" class="text-sm font-medium text-slate-600 hover:text-brandBlue transition-colors">Guia de Clima</a>
+          <a href="#artigos" onclick="filterByCategory('Notícias')" class="text-sm font-medium text-slate-600 hover:text-brandBlue transition-colors">Notícias</a>
+        </nav>
+
+        <!-- CTA Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openToast('Simulação: Abrindo atendimento via WhatsApp com um especialista em Ushuaia!')" class="bg-brandGold hover:bg-brandGold-hover text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            <span>Falar com Especialista</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-brandBlue-dark via-brandBlue to-[#126FB8] text-white py-12 sm:py-16 overflow-hidden">
+    <!-- Decorative Mountain Vector Background -->
+    <svg class="absolute bottom-0 left-0 w-full h-24 sm:h-36 text-iceBg opacity-100 pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="currentColor">
+      <path d="M0,120 L0,80 L180,35 L340,75 L540,20 L760,70 L980,25 L1220,65 L1440,30 L1440,120 Z"></path>
+    </svg>
+    <div class="absolute top-0 right-0 -mt-16 -mr-16 w-80 h-80 rounded-full bg-brandGold opacity-10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold text-amber-200 mb-5">
+        <span>🏔️</span> Guia Oficial do Viajante no Fim do Mundo
+      </span>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        Central de Dúvidas & Dicas de <span class="text-brandGold">Ushuaia</span>
+      </h1>
+      <p class="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Tudo o que você precisa saber antes de embarcar para a Patagônia Argentina: câmbio, clima mês a mês, restaurantes, documentos e novidades da temporada.
+      </p>
+
+      <!-- Real-Time Search Bar -->
+      <div class="max-w-2xl mx-auto relative">
+        <div class="relative flex items-center bg-white rounded-2xl shadow-xl p-1.5 sm:p-2 border-2 border-transparent focus-within:border-brandGold transition-all">
+          <div class="pl-3 sm:pl-4 text-slate-400">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+          </div>
+          <input 
+            type="text" 
+            id="searchInput" 
+            oninput="handleSearch()"
+            placeholder="Pesquise sua dúvida: câmbio, temperatura, restaurantes, neve..." 
+            class="w-full px-3 sm:px-4 py-2.5 text-slate-800 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent"
+          >
+          <button 
+            id="clearSearchBtn" 
+            onclick="clearSearch()" 
+            class="hidden text-slate-400 hover:text-slate-600 px-2 text-sm font-medium"
+            title="Limpar busca"
+          >
+            ✕
+          </button>
+          <button 
+            onclick="handleSearch()" 
+            class="bg-brandBlue hover:bg-brandBlue-dark text-white font-semibold px-5 sm:px-6 py-2.5 rounded-xl text-sm transition-colors shrink-0 cursor-pointer"
+          >
+            Buscar
+          </button>
+        </div>
+
+        <!-- Quick Suggested Tags -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs text-blue-100">
+          <span class="opacity-80">Mais buscados:</span>
+          <button onclick="quickSearch('dinheiro')" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">Onde trocar dinheiro</button>
+          <button onclick="quickSearch('temperatura')" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">Temperatura mês a mês</button>
+          <button onclick="quickSearch('restaurantes')" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">Restaurantes</button>
+          <button onclick="quickSearch('documentos')" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg transition-colors cursor-pointer">RG ou Passaporte</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main id="artigos" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Section Title & Category Filter Pills -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-6 bg-brandGold rounded-full"></span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Dúvidas Diversas & Guias</h2>
+        </div>
+        <p class="text-slate-500 text-sm mt-1">Selecione um tema abaixo ou clique em qualquer artigo para ler o guia completo.</p>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Injected dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- Results Counter -->
+    <div id="resultsStatus" class="text-sm text-slate-500 mb-6 flex items-center justify-between">
+      <span id="resultsCountText">Mostrando 6 guias essenciais</span>
+    </div>
+
+    <!-- Articles Grid -->
+    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-sm px-4">
+      <div class="w-16 h-16 bg-brandBlue-light text-brandBlue rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+        🧭
+      </div>
+      <h3 class="font-display text-xl font-bold text-slate-800 mb-2">Nenhum artigo encontrado para essa busca</h3>
+      <p class="text-slate-500 text-sm max-w-md mx-auto mb-6">
+        Não encontramos nenhuma dica com esse termo, mas nossa equipe em Ushuaia pode responder sua dúvida na hora!
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-colors cursor-pointer">
+          Ver todas as dúvidas
+        </button>
+        <button onclick="openToast('Simulação: Redirecionando para o WhatsApp da Brasileiros em Ushuaia!')" class="px-5 py-2.5 rounded-xl bg-brandGold hover:bg-brandGold-hover text-white font-semibold text-sm transition-colors cursor-pointer">
+          Perguntar no WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Callout Banner for Agency Services -->
+    <section class="mt-16 bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div class="w-14 h-14 rounded-2xl bg-brandGold-light text-brandGold flex items-center justify-center shrink-0 text-3xl">
+          ❄️
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brandBlue">Atendimento em Português no Fim do Mundo</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+            Quer ajuda para montar seu roteiro em Ushuaia?
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
+            Nossos especialistas moram em Ushuaia e ajudam você a escolher os melhores passeios de 4x4, navegação no Canal Beagle, trekking e neve de acordo com a época da sua viagem.
+          </p>
+        </div>
+      </div>
+      <button onclick="openToast('Simulação: Abrindo consultoria gratuita no WhatsApp!')" class="w-full lg:w-auto shrink-0 bg-brandBlue hover:bg-brandBlue-dark text-white font-semibold px-6 py-3.5 rounded-xl shadow-sm transition-all text-sm sm:text-base cursor-pointer">
+        Solicitar Roteiro Personalizado
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-3 h-3 rounded-full bg-brandGold"></span>
+            <span class="font-display font-extrabold text-white text-lg tracking-tight">BRASILEIROS EM USHUAIA</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Agência receptiva especialista em experiências na Patagônia Argentina. Informação confiável e suporte completo para brasileiros no Fim do Mundo.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Temas Populares</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#artigos" onclick="openArticleById(1)" class="hover:text-brandGold transition-colors">Onde trocar dinheiro em Ushuaia</a></li>
+            <li><a href="#artigos" onclick="openArticleById(2)" class="hover:text-brandGold transition-colors">Temperatura mês a mês e clima</a></li>
+            <li><a href="#artigos" onclick="openArticleById(3)" class="hover:text-brandGold transition-colors">Dicas de restaurantes e gastronomia</a></li>
+            <li><a href="#artigos" onclick="openArticleById(4)" class="hover:text-brandGold transition-colors">Documentos obrigatórios para viagem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Base Operacional</h4>
+          <p class="text-sm text-slate-400 mb-2">📍 Ushuaia, Tierra del Fuego — Argentina</p>
+          <p class="text-sm text-slate-400">🕒 Atendimento em Português todos os dias</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <p>© 2026 Brasileiros em Ushuaia. Todos os direitos reservados.</p>
+        <p class="bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Protótipo de Demonstração — Central de Conteúdo & Blog</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <button 
+    onclick="openToast('Simulação: Chat com a equipe Brasileiros em Ushuaia iniciado!')"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#20BD5A] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center gap-2.5 group cursor-pointer"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline font-semibold text-sm">Dúvidas? Fale conosco</span>
+  </button>
+
+  <!-- Article Reader Modal -->
+  <div id="articleModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col animate-fadeIn">
+      
+      <!-- Modal Top Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80 shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="modalCategoryBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-brandBlue-light text-brandBlue">
+            Categoria
+          </span>
+          <span id="modalReadTime" class="text-xs text-slate-500 font-medium">⏱ 4 min de leitura</span>
+        </div>
+        <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition-colors cursor-pointer" title="Fechar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-700 leading-relaxed">
+        <!-- Dynamic Article Content -->
+      </div>
+
+      <!-- Modal Footer CTA -->
+      <div class="px-6 py-4 bg-brandBlue-light border-t border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+        <div class="text-center sm:text-left">
+          <p class="font-bold text-brandBlue-dark text-sm">Ainda tem dúvidas sobre sua viagem?</p>
+          <p class="text-xs text-slate-600">Nossa equipe em Ushuaia te ajuda gratuitamente pelo WhatsApp.</p>
+        </div>
+        <button onclick="openToast('Simulação: Iniciando conversa com especialista da Brasileiros em Ushuaia!')" class="w-full sm:w-auto bg-brandGold hover:bg-brandGold-hover text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+          Falar com Especialista
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed top-24 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
+    <span class="text-brandGold text-lg">💡</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script>
+    // Structured Knowledge Base Articles for "Brasileiros em Ushuaia"
+    const articles = [
+      {
+        id: 1,
+        title: "Onde trocar meu dinheiro em Ushuaia? (Real, Dólar, Western Union e Cartões)",
+        category: "Câmbio & Dinheiro",
+        tags: ["Dúvidas Diversas", "Câmbio & Dinheiro"],
+        readTime: "4 min de leitura",
+        updatedAt: "Atualizado para 2026",
+        icon: "💱",
+        bannerGradient: "from-[#0B5B9C] to-[#073D6B]",
+        accentTag: "Mais Lido",
+        excerpt: "Entenda qual moeda vale mais a pena levar do Brasil, como funciona o pagamento com cartão internacional (câmbio MEP) e onde encontrar casas de câmbio na Avenida San Martín.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Onde trocar meu dinheiro em Ushuaia? Guia completo para brasileiros
+          </h2>
+          <p class="text-slate-600">
+            Uma das dúvidas mais frequentes de quem viaja para a Patagônia Argentina é sobre o câmbio. A boa notícia é que hoje está muito mais simples pagar suas contas em Ushuaia sem perder dinheiro.
+          </p>
+
+          <div class="bg-brandGold-light border-l-4 border-brandGold p-4 rounded-r-2xl">
+            <h4 class="font-bold text-slate-900 text-sm mb-1">💡 Dica de Ouro da Agência:</h4>
+            <p class="text-sm text-slate-700">
+              Não troque grandes quantias de Pesos Argentinos nos aeroportos do Brasil. A cotação lá é muito desfavorável. Deixe para trocar em Ushuaia ou utilize cartões globais.
+            </p>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">1. Cartões Internacionais (Wise, Nomad, Cartão de Crédito)</h3>
+          <p class="text-sm sm:text-base">
+            Hoje, a forma mais prática e segura é pagar diretamente no cartão (débito internacional ou crédito). A Argentina aplica o <strong>Dólar MEP</strong> automaticamente nas compras feitas com cartões estrangeiros (Visa e Mastercard), oferecendo uma cotação excelente e sem a necessidade de andar com maços de dinheiro.
+          </p>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">2. Casas de Câmbio na Avenida San Martín</h3>
+          <p class="text-sm sm:text-base">
+            Para ter uma reserva em espécie (ótimo para gorjetas, táxis e pequenas compras), você pode trocar <strong>Dólar ou Real</strong> diretamente no centro de Ushuaia:
+          </p>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+            <li><strong>Avenida San Martín:</strong> É a rua principal da cidade. Ao longo dela existem diversas lojas de souvenirs, chocolaterias e casas de câmbio autorizadas que aceitam Reais e Dólares (notas novas de US$ 100 costumam ter cotação melhor).</li>
+            <li><strong>Western Union:</strong> Existe uma agência central em Ushuaia (próxima à Av. San Martín). Recomendamos fazer o saque logo pela manhã para evitar filas e garantir disponibilidade de notas.</li>
+          </ul>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">3. E os passeios da agência?</h3>
+          <p class="text-sm sm:text-base">
+            Fechando seus passeios antecipadamente com a <strong>Brasileiros em Ushuaia</strong>, você pode pagar no Brasil via PIX ou cartão parcelado, deixando seu orçamento da viagem livre para gastronomia e compras!
+          </p>
+        `
+      },
+      {
+        id: 2,
+        title: "Temperatura Mês a Mês em Ushuaia: Quando neva e o que levar na mala",
+        category: "Clima & Roupas",
+        tags: ["Dúvidas Diversas", "Clima & Roupas"],
+        readTime: "5 min de leitura",
+        updatedAt: "Guia Climático",
+        icon: "🌡️",
+        bannerGradient: "from-[#126FB8] to-[#0B5B9C]",
+        accentTag: "Essencial",
+        excerpt: "Confira a média de temperatura mínima e máxima de janeiro a dezembro, entenda a diferença entre o inverno com neve e o verão patagônico e veja como se vestir em camadas.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Temperatura Mês a Mês em Ushuaia: Como é o clima no Fim do Mundo?
+          </h2>
+          <p class="text-slate-600">
+            Ushuaia possui um clima subpolar oceânico. Isso significa que mesmo no verão faz friozinho e venta bastante, e no inverno as temperaturas ficam próximas de zero, transformando a cidade em um cenário mágico coberto de neve.
+          </p>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">Tabela de Temperaturas Médias (Mínima / Máxima)</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-brandBlue text-white">
+                  <th class="py-3 px-4 font-semibold">Mês</th>
+                  <th class="py-3 px-4 font-semibold">Mínima / Máxima</th>
+                  <th class="py-3 px-4 font-semibold">Estação & Destaque</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="py-2.5 px-4 font-semibold">Janeiro</td><td class="py-2.5 px-4 text-brandBlue font-medium">5°C / 14°C</td><td class="py-2.5 px-4">☀️ Verão — Dias longos (até 17h de luz)</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Fevereiro</td><td class="py-2.5 px-4 text-brandBlue font-medium">5°C / 14°C</td><td class="py-2.5 px-4">☀️ Verão — Ótimo para trilhas e navegação</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Março</td><td class="py-2.5 px-4 text-brandBlue font-medium">3°C / 12°C</td><td class="py-2.5 px-4">🍂 Início do Outono — Folhagens avermelhadas</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Abril</td><td class="py-2.5 px-4 text-brandBlue font-medium">1°C / 9°C</td><td class="py-2.5 px-4">🍂 Outono — Bosques dourados e menos turistas</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Maio</td><td class="py-2.5 px-4 text-brandBlue font-medium">-1°C / 6°C</td><td class="py-2.5 px-4">🌨️ Pré-inverno — Primeiras nevascas nos picos</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Junho</td><td class="py-2.5 px-4 text-brandBlue font-medium">-2°C / 4°C</td><td class="py-2.5 px-4">❄️ Inverno — Abertura da temporada de neve</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Julho</td><td class="py-2.5 px-4 text-brandBlue font-medium">-3°C / 4°C</td><td class="py-2.5 px-4">❄️ Alta Temporada — Muita neve e esqui</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Agosto</td><td class="py-2.5 px-4 text-brandBlue font-medium">-2°C / 5°C</td><td class="py-2.5 px-4">❄️ Inverno — Neve garantida e dias mais claros</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Setembro</td><td class="py-2.5 px-4 text-brandBlue font-medium">0°C / 7°C</td><td class="py-2.5 px-4">⛷️ Fim do Inverno — Neve + temperaturas amenas</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Outubro</td><td class="py-2.5 px-4 text-brandBlue font-medium">2°C / 10°C</td><td class="py-2.5 px-4">🌸 Primavera — Volta dos pinguins na Isla Martillo</td></tr>
+                <tr><td class="py-2.5 px-4 font-semibold">Novembro</td><td class="py-2.5 px-4 text-brandBlue font-medium">3°C / 12°C</td><td class="py-2.5 px-4">🌸 Primavera — Dias longos e clima agradável</td></tr>
+                <tr class="bg-slate-50"><td class="py-2.5 px-4 font-semibold">Dezembro</td><td class="py-2.5 px-4 text-brandBlue font-medium">4°C / 13°C</td><td class="py-2.5 px-4">☀️ Início do Verão — Ideal para trekking e 4x4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">Como se vestir: O sistema de 3 camadas</h3>
+          <p class="text-sm sm:text-base">
+            Independente do mês, o segredo em Ushuaia é vestir-se em camadas: <strong>1ª camada (segunda pele térmica)</strong> para reter o calor, <strong>2ª camada (fleece ou lã)</strong> para aquecer e <strong>3ª camada (jaqueta corta-vento e impermeável)</strong> para proteger da chuva, neve e vento patagônico.
+          </p>
+        `
+      },
+      {
+        id: 3,
+        title: "Dicas de Restaurantes em Ushuaia: Onde comer Centolla, Cordeiro e opções econômicas",
+        category: "Gastronomia",
+        tags: ["Dúvidas Diversas", "Gastronomia"],
+        readTime: "4 min de leitura",
+        updatedAt: "Curadoria Local",
+        icon: "🦀",
+        bannerGradient: "from-[#D48812] to-[#E0961A]",
+        accentTag: "Gastronomia",
+        excerpt: "De pratos típicos como a Centolla (caranguejo gigante) e o Cordeiro Patagônico até cafés charmosos e opções com ótimo custo-benefício no centro.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Onde comer bem em Ushuaia: Guia gastronômico para todos os bolsos
+          </h2>
+          <p class="text-slate-600">
+            A gastronomia de Ushuaia é uma atração à parte! Você não pode voltar do Fim do Mundo sem experimentar a famosa <strong>Centolla</strong> (caranguejo gigante das águas geladas do Canal Beagle), a <strong>Merluza Negra</strong> e o tradicional <strong>Cordeiro Patagônico</strong>.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-slate-900">🦀 El Viejo Marino & Volver (Especialidade: Centolla)</h4>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Clássicos</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                Localizados de frente para o Canal Beagle (Av. Maipú). No El Viejo Marino, você escolhe a centolla fresca direto no aquário. Dica: chegue cedo (antes das 20h) pois costuma ter fila!
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-slate-900">🥩 La Estancia & Bodegón Fueguino (Cordeiro Patagônico)</h4>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-brandBlue">Carnes</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                Perfeitos para provar o cordeiro assado lentamente na cruz, além de cortes clássicos argentinos como Bife de Chorizo e empanadas caseiras.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-slate-900">☕ Ramos Generales (Café, almoço e história)</h4>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Imperdível</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                Um antigo armazém histórico preservado com decoração de época. Excelente para um chocolate quente, medialunas, tortas patagônicas ou um almoço leve no meio da tarde.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="font-bold text-slate-900">🍕 Opções econômicas: Bar de Pizzas & Doña Lupita</h4>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Custo-Benefício</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                Para dias em que você quer gastar menos ou comer algo rápido após os passeios, o centro oferece ótimas pizzarias, hambúrgueres artesanais e pratos executivos bem servidos.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        title: "Documentos obrigatórios para entrar na Argentina: RG ou Passaporte?",
+        category: "Dúvidas Diversas",
+        tags: ["Dúvidas Diversas"],
+        readTime: "3 min de leitura",
+        updatedAt: "Regras de Imigração",
+        icon: "🛂",
+        bannerGradient: "from-[#073D6B] to-[#0B5B9C]",
+        accentTag: "Importante",
+        excerpt: "Saiba quais documentos são aceitos na imigração argentina, regras de validade do RG, CNH não é aceita e cuidados essenciais para quem viaja com menores de idade.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Quais documentos preciso para viajar para Ushuaia?
+          </h2>
+          <p class="text-slate-600">
+            Por fazer parte do Mercosul, brasileiros não precisam de visto para entrar na Argentina a turismo (por até 90 dias). Porém, a imigração é rigorosa quanto ao documento apresentado.
+          </p>
+
+          <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-2xl">
+            <h4 class="font-bold text-red-900 text-sm mb-1">⚠️ Atenção: CNH e Carteiras Profissionais NÃO são aceitas!</h4>
+            <p class="text-sm text-red-800">
+              Você não consegue embarcar no aeroporto apenas com a CNH (nem digital). É obrigatório apresentar RG físico original ou Passaporte válido.
+            </p>
+          </div>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">Documentos aceitos na Imigração:</h3>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+            <li><strong>Passaporte Brasileiro válido:</strong> Deve estar dentro da validade na data da viagem (e se você quiser carimbar seu passaporte com o selo do "Fim do Mundo" no centro de Ushuaia, leve-o!).</li>
+            <li><strong>RG (Carteira de Identidade) original:</strong> Precisa estar em bom estado de conservação, com foto atual que permita identificar claramente o viajante e, preferencialmente, com menos de 10 anos de emissão.</li>
+            <li><strong>Viagem com menores de 18 anos:</strong> Se o menor viajar desacompanhado ou apenas com um dos pais, é obrigatória autorização judicial ou com firma reconhecida em cartório em duas vias.</li>
+          </ul>
+        `
+      },
+      {
+        id: 5,
+        title: "Como funciona o aluguel de roupas de neve e botas impermeáveis em Ushuaia?",
+        category: "Clima & Roupas",
+        tags: ["Clima & Roupas", "Dúvidas Diversas"],
+        readTime: "3 min de leitura",
+        updatedAt: "Dica de Economia",
+        icon: "🧥",
+        bannerGradient: "from-[#0B5B9C] to-[#1E88E5]",
+        accentTag: "Economia",
+        excerpt: "Não precisa comprar roupas caras no Brasil para usar uma única vez! Veja como alugar jaquetas, calças impermeáveis e botas com desconto de cliente da agência.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Vale a pena alugar roupas de neve em Ushuaia?
+          </h2>
+          <p class="text-slate-600">
+            Sim! Para a maioria dos brasileiros, comprar botas de neve, calças impermeáveis e casacos técnicos no Brasil sai muito caro e ocupa metade da mala. Em Ushuaia, o aluguel de equipamentos é super estruturado e prático.
+          </p>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">Como funciona o aluguel na prática:</h3>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+            <li><strong>Quando ir à loja:</strong> Assim que você chega em Ushuaia (ou na véspera do seu primeiro passeio), nossa equipe orienta você até uma de nossas lojas parceiras no centro.</li>
+            <li><strong>O que você pode alugar:</strong> Botas impermeáveis térmicas (essenciais para não molhar os pés na neve ou lama), calça impermeável, jaqueta de neve, luvas e óculos de esqui.</li>
+            <li><strong>Vantagem Exclusiva:</strong> Clientes da <strong>Brasileiros em Ushuaia</strong> contam com condições e descontos especiais nas melhores locadoras da cidade, com peças higienizadas e próprias para o clima patagônico.</li>
+          </ul>
+        `
+      },
+      {
+        id: 6,
+        title: "Novidades da Temporada em Ushuaia: Novos passeios, voos e estrutura",
+        category: "Notícias",
+        tags: ["Notícias"],
+        readTime: "3 min de leitura",
+        updatedAt: "Notícias do Fim do Mundo",
+        icon: "📰",
+        bannerGradient: "from-[#073D6B] via-[#0B5B9C] to-[#E0961A]",
+        accentTag: "Novidade",
+        excerpt: "Fique por dentro das atualizações sobre a conectividade aérea entre Brasil e Ushuaia, melhorias nos centros invernais e experiências exclusivas para esta temporada.",
+        content: `
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            O que há de novo para quem visita Ushuaia nesta temporada?
+          </h2>
+          <p class="text-slate-600">
+            Ushuaia segue se consolidando como um dos destinos internacionais favoritos dos brasileiros, recebendo investimentos contínuos em infraestrutura turística e conectividade aérea.
+          </p>
+
+          <h3 class="font-display text-lg font-bold text-brandBlue pt-2">Destaques recentes:</h3>
+          <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base">
+            <li><strong>Mais opções de voos:</strong> Ampliação das frequências conectando São Paulo e Buenos Aires diretamente ao Aeroporto Internacional Malvinas Argentinas, facilitando roteiros de 4 a 7 dias.</li>
+            <li><strong>Experiências 4x4 e Gastronomia Noturna:</strong> Novos roteiros integrando travessia off-road pelos Lagos Escondido e Fagnano com jantares típicos em refúgios aquecidos no meio do bosque fueguino.</li>
+            <li><strong>Suporte Completo em Português:</strong> Nossa base em Ushuaia reforçou a equipe de guias bilíngues e atendimento rápido via WhatsApp para dar total tranquilidade aos passageiros desde o desembarque.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const categories = [
+      "Todas",
+      "Dúvidas Diversas",
+      "Câmbio & Dinheiro",
+      "Clima & Roupas",
+      "Gastronomia",
+      "Notícias"
+    ];
+
+    let activeCategory = "Todas";
+    let searchQuery = "";
+
+    // Initialize Page
+    function init() {
+      renderCategoryPills();
+      renderArticles();
+    }
+
+    // Render Category Filter Buttons
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button 
+            onclick="filterByCategory('${cat}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+              isActive 
+                ? 'bg-brandBlue text-white shadow-sm' 
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Filter by Category
+    function filterByCategory(category) {
+      activeCategory = category;
+      renderCategoryPills();
+      renderArticles();
+    }
+
+    // Handle Search Input
+    function handleSearch() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      searchQuery = input.value.trim().toLowerCase();
+
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      renderArticles();
+    }
+
+    function quickSearch(term) {
+      const input = document.getElementById("searchInput");
+      input.value = term;
+      activeCategory = "Todas";
+      renderCategoryPills();
+      handleSearch();
+      document.getElementById("artigos").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      searchQuery = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderArticles();
+    }
+
+    function resetFilters(event) {
+      if (event) event.preventDefault();
+      activeCategory = "Todas";
+      clearSearch();
+      renderCategoryPills();
+      renderArticles();
+    }
+
+    // Render Article Cards
+    function renderArticles() {
+      const grid = document.getElementById("articlesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const countText = document.getElementById("resultsCountText");
+
+      const filtered = articles.filter(article => {
+        const matchesCategory = 
+          activeCategory === "Todas" || 
+          article.category === activeCategory || 
+          (article.tags && article.tags.includes(activeCategory));
+
+        const matchesSearch = 
+          searchQuery === "" ||
+          article.title.toLowerCase().includes(searchQuery) ||
+          article.excerpt.toLowerCase().includes(searchQuery) ||
+          article.category.toLowerCase().includes(searchQuery) ||
+          article.content.toLowerCase().includes(searchQuery);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        countText.textContent = "Nenhum resultado encontrado";
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+      countText.textContent = filtered.length === 1 
+        ? "Mostrando 1 guia encontrado" 
+        : `Mostrando ${filtered.length} guias disponíveis`;
+
+      grid.innerHTML = filtered.map(article => `
+        <article 
+          onclick="openArticleById(${article.id})"
+          class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+        >
+          <div>
+            <!-- Visual Card Top Banner -->
+            <div class="h-40 bg-gradient-to-br ${article.bannerGradient} p-6 relative overflow-hidden flex flex-col justify-between">
+              <!-- Subtle Geometric Mountain Pattern -->
+              <svg class="absolute bottom-0 right-0 w-44 h-28 text-white/10 pointer-events-none" viewBox="0 0 200 120" fill="currentColor">
+                <path d="M20,120 L85,30 L135,90 L165,50 L200,120 Z"/>
+              </svg>
+
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-brandBlue-dark shadow-sm">
+                  ${article.category}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-brandGold text-white shadow-sm">
+                  ${article.accentTag}
+                </span>
+              </div>
+
+              <div class="relative z-10 flex items-end justify-between">
+                <span class="text-4xl drop-shadow-sm">${article.icon}</span>
+                <span class="text-xs font-medium text-white/90 bg-black/20 px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                  ⏱ ${article.readTime}
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <div class="text-xs font-semibold text-brandGold uppercase tracking-wider mb-1.5">
+                ${article.updatedAt}
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 group-hover:text-brandBlue transition-colors leading-snug mb-3">
+                ${article.title}
+              </h3>
+              <p class="text-slate-600 text-sm leading-relaxed line-clamp-3">
+                ${article.excerpt}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 mt-2">
+            <span class="text-xs font-medium text-slate-400">Brasileiros em Ushuaia</span>
+            <span class="text-sm font-bold text-brandBlue group-hover:text-brandGold transition-colors flex items-center gap-1">
+              Ler guia completo 
+              <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+            </span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Modal Controls
+    function openArticleById(id) {
+      const article = articles.find(a => a.id === id);
+      if (!article) return;
+
+      document.getElementById("modalCategoryBadge").textContent = article.category;
+      document.getElementById("modalReadTime").textContent = `⏱ ${article.readTime} • ${article.updatedAt}`;
+      document.getElementById("modalBody").innerHTML = article.content;
+
+      const modal = document.getElementById("articleModal");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("articleModal");
+      modal.classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "articleModal") {
+        closeModal();
+      }
+    }
+
+    // Escape key closes modal
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    // Interactive Toast Feedback for Demo Buttons
+    let toastTimeout;
+    function openToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+
+      toast.classList.remove("translate-x-full", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-x-full", "opacity-0");
+      }, 4000);
+    }
+
+    // Boot
+    window.onload = init;
+  </script>
+</body>
+</html>
